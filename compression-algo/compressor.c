@@ -17,7 +17,7 @@ int main(int argc, char* argv[]){
     }
 
     // set up file to write to
-    FILE *output = fopen("output.txt", "a");
+    FILE *output = fopen("output.txt", "w");
     if (output == NULL){
         printf("Failed to open output file");
         return 1;
@@ -26,20 +26,25 @@ int main(int argc, char* argv[]){
     int inputFileSize;
     int outputFileSize;
 
-    char held = NULL;
-    int seqLen = 0;
+    char held = '\0';
+    int seqLen = 1;
 
+    // Mod 1: implement logic only for sequences of non numeric characters
+
+    char ch;
     while ((ch = fgetc(input)) != EOF){
         inputFileSize++;
-        if (held == NULL){ //if it's the first character
+        if (held == '\0'){ //if it's the first character, pass
             held = ch;
         } else {
-            if (held == ch){
+            if (held == ch){ //if there is a sequence, continue the sequence
                 seqLen++;
-            } else {
-                
-                fprintf(output, "
-                seqLen = 0;
+                held = ch;
+            } else { // terminates a sequence
+                fprintf(output, "%d%c", seqLen, held);
+                held = ch;
+                seqLen = 1;
+                outputFileSize = outputFileSize + (2 * seqLen);
             }
         }
     }
